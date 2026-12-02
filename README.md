@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" style="--bg: #000000; --card-min: 148px;"><head><script>window.__CINE_TUNG_FROM_REMOTE__=1;window.__CINE_TUNG_APP__=1;<\/script><script>window.__CINE_TUNG_FROM_REMOTE__=1;window.__CINE_TUNG_APP__=1;</script>
+<html lang="pt-BR" style="--bg: #000000; --card-min: 148px;"><head><script>window.__CINE_TUNG_FROM_REMOTE__=1;window.__CINE_TUNG_APP__=1;<\/script><script>window.__CINE_TUNG_FROM_REMOTE__=1;window.__CINE_TUNG_APP__=1;<\/script><script>window.__CINE_TUNG_FROM_REMOTE__=1;window.__CINE_TUNG_APP__=1;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <script>
@@ -1035,7 +1035,7 @@ display: flex; align-items: center; justify-content: center;height: 100%; color:
 </style>
 </head>
 <body style="background-color: rgb(10, 10, 11); pointer-events: auto;" class="">
-<div id="appBg"></div>
+<div id="appBg" style="background-color: rgb(10, 10, 11); background-image: linear-gradient(rgba(8, 8, 10, 0.75) 0%, rgba(8, 8, 10, 0.5) 45%, rgba(8, 8, 10, 0.85) 100%), url(&quot;data:image/jpeg;base64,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&quot;); background-size: cover, cover; background-position: center center, center center; background-repeat: no-repeat, no-repeat; pointer-events: none;"></div>
 
 <!-- OBLIRY INTRO -->
 <style id="obliryIntroCss">
@@ -1287,7 +1287,7 @@ transform: translateY(-50%) scale(24);transition: transform 1.55s cubic-bezier(.
 </script>
 
 <!-- ========== VIEWER ========== -->
-<div id="viewApp" class="on" style="display: none; visibility: visible; opacity: 1;">
+<div id="viewApp" class="" style="display: none; visibility: visible; opacity: 1;">
   <div class="top">
     <div class="top-row">
       <div class="brand">Cine <span>Tung</span></div>
@@ -1411,7 +1411,7 @@ transform: translateY(-50%) scale(24);transition: transform 1.55s cubic-bezier(.
 </div>
 
 <!-- ========== ADMIN ========== -->
-<div id="adminApp" class="" style="display: block;">
+<div id="adminApp" class="on" style="display: block;">
   <div class="admin-header">
     <div class="brand">Cine <span>Tung</span> · Criador</div>
     <div class="btns" style="margin:0">
@@ -1429,9 +1429,9 @@ transform: translateY(-50%) scale(24);transition: transform 1.55s cubic-bezier(.
         <button class="btn small secondary" type="button" id="btnNewSeries">+ Série</button>
       </div>
       <div style="height:12px"></div>
-      <div class="list" id="adminList"><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014097961455736/images_72.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=c70d03a2b6f9ce406b8084c9d57344c986e5682a6bbb66df8b4108166956f67b&amp;" alt=""><div class="meta"><b>Um filme minecraft</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015057572077678/images_77.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=20ccaa2caf5989a789c5100a2940579ac93efba30621dba65a9d7235279215f9&amp;" alt=""><div class="meta"><b>Coco: a vida é uma festa</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015058054545500/images_78.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=5f06858cb070670df8aa1ddf0ead49584515165cc3db9efc288d2b4854e96cda&amp;" alt=""><div class="meta"><b>Coringa</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015056964030564/images_76.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=cbc0dfd5f1f569a54a62848d902779023f7133891e1027fcd3cdb6951e069adc&amp;" alt=""><div class="meta"><b>Círculo de fogo</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015056565567659/images_75.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=90a50f26ac47a0aa119f9d9db711c7965c3c8d81b55820881022d94017fdca42&amp;" alt=""><div class="meta"><b>Gigantes de aço</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014098607636661/images_74.jpg?ex=6b0b6102&amp;is=6b0a0f82&amp;hm=a60029b3e63fecc5ca932eb278033f95a7a89457e87034b7c4035f1cb1cde312&amp;" alt=""><div class="meta"><b>Avatar</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014098284679178/images_73.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=5a9cc0907838798443174240f2ee5b13ded34d413cbee16ad7a9768cb73a7c63&amp;" alt=""><div class="meta"><b>Era do gelo</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014097626038282/images_71.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=454bfe30356ada68ec2e05deadf31a2c3f90f9e5ae95511616250e4129cfba5b&amp;" alt=""><div class="meta"><b>Wandinha</b><small class="muted">AO AR · Série</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014097022193856/images_69.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=b9732cea7b559a47fd2988f6a568e5f19dff30eaa491a7520518422bafa9de1a&amp;" alt=""><div class="meta"><b>Resident Evil</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014096669737091/images_68.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=f821e5f536d8888dcdde41d2a0766260fb71787345bbfaed8753953f210af526&amp;" alt=""><div class="meta"><b>Em ritmo de fuga</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014096313229553/images_67.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=d2b843e63f070d7bead05ea4ae5bed57f8fc6bce225fcffe0f831420935df74e&amp;" alt=""><div class="meta"><b>Big pai, big filho</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014095956578386/images_66.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=a0f5d38553952f42c2e2871be89ef89e71dce80a4473b2caf28336069bbbfd85&amp;" alt=""><div class="meta"><b>Tipo irmãs</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576013918516678657/images_65.jpg?ex=6b0b60d7&amp;is=6b0a0f57&amp;hm=b89c52b721b93636325cb25cdabad427aeb953b057465338fc590e00b6a63edc&amp;" alt=""><div class="meta"><b>Backrooms: Um não lugar</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576013622423851088/images_64.jpg?ex=6b0b6090&amp;is=6b0a0f10&amp;hm=b361822615f14ee03a3695c41d8b3fe09dde25bd0eb98d83905901125d6125c5&amp;" alt=""><div class="meta"><b>Carros 2006 pixar</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/pt/3/3a/Interstellar_Filme.png" alt=""><div class="meta"><b>Interestelar</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/pt/9/9b/Avengers_Endgame.jpg" alt=""><div class="meta"><b>Vingadores: Ultimato</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/a/a6/Corpse_Bride_film_poster.jpg" alt=""><div class="meta"><b>A Noiva Cadáver</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/6/63/The_Croods.png" alt=""><div class="meta"><b>Os Croods</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/f/f9/The_Angry_Birds_Movie_poster.png" alt=""><div class="meta"><b>Angry Birds Movie</b><small class="muted">AO AR · Filme</small></div></div><div class="item active"><img src="https://upload.wikimedia.org/wikipedia/en/6/60/Verity_poster.jpg" alt=""><div class="meta"><b>Verity</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Dexter_Logo.svg/1920px-Dexter_Logo.svg.png" alt=""><div class="meta"><b>Dexter</b><small class="muted">AO AR · Série</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/4/45/Sonic_the_Hedgehog_film_poster.jpg" alt=""><div class="meta"><b>Sonic : O filme</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/f/f6/Cruella_2021_film_poster.jpg" alt=""><div class="meta"><b>Cruella</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/3/36/Coraline_poster.jpg" alt=""><div class="meta"><b>Coraline e a Porta secreta</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/3/3f/One_Piece_Eternal_Log_-_East_Blue.png" alt=""><div class="meta"><b>One Piece</b><small class="muted">AO AR · Série</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Spider-Man_Brand_New_Day_poster.jpg" alt=""><div class="meta"><b>Homem-aranha: Um novo dia</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/6/6e/Jurassic_World_poster.jpg" alt=""><div class="meta"><b>JURASSIC WORLD</b><small class="muted">AO AR · Filme</small></div></div></div>
+      <div class="list" id="adminList"><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014097961455736/images_72.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=c70d03a2b6f9ce406b8084c9d57344c986e5682a6bbb66df8b4108166956f67b&amp;" alt=""><div class="meta"><b>Um filme minecraft</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015057572077678/images_77.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=20ccaa2caf5989a789c5100a2940579ac93efba30621dba65a9d7235279215f9&amp;" alt=""><div class="meta"><b>Coco: a vida é uma festa</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015058054545500/images_78.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=5f06858cb070670df8aa1ddf0ead49584515165cc3db9efc288d2b4854e96cda&amp;" alt=""><div class="meta"><b>Coringa</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015056964030564/images_76.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=cbc0dfd5f1f569a54a62848d902779023f7133891e1027fcd3cdb6951e069adc&amp;" alt=""><div class="meta"><b>Círculo de fogo</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576015056565567659/images_75.jpg?ex=6b0b61e6&amp;is=6b0a1066&amp;hm=90a50f26ac47a0aa119f9d9db711c7965c3c8d81b55820881022d94017fdca42&amp;" alt=""><div class="meta"><b>Gigantes de aço</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014098607636661/images_74.jpg?ex=6b0b6102&amp;is=6b0a0f82&amp;hm=a60029b3e63fecc5ca932eb278033f95a7a89457e87034b7c4035f1cb1cde312&amp;" alt=""><div class="meta"><b>Avatar</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014098284679178/images_73.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=5a9cc0907838798443174240f2ee5b13ded34d413cbee16ad7a9768cb73a7c63&amp;" alt=""><div class="meta"><b>Era do gelo</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014097626038282/images_71.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=454bfe30356ada68ec2e05deadf31a2c3f90f9e5ae95511616250e4129cfba5b&amp;" alt=""><div class="meta"><b>Wandinha</b><small class="muted">AO AR · Série</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014097022193856/images_69.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=b9732cea7b559a47fd2988f6a568e5f19dff30eaa491a7520518422bafa9de1a&amp;" alt=""><div class="meta"><b>Resident Evil</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014096669737091/images_68.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=f821e5f536d8888dcdde41d2a0766260fb71787345bbfaed8753953f210af526&amp;" alt=""><div class="meta"><b>Em ritmo de fuga</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014096313229553/images_67.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=d2b843e63f070d7bead05ea4ae5bed57f8fc6bce225fcffe0f831420935df74e&amp;" alt=""><div class="meta"><b>Big pai, big filho</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576014095956578386/images_66.jpg?ex=6b0b6101&amp;is=6b0a0f81&amp;hm=a0f5d38553952f42c2e2871be89ef89e71dce80a4473b2caf28336069bbbfd85&amp;" alt=""><div class="meta"><b>Tipo irmãs</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576013918516678657/images_65.jpg?ex=6b0b60d7&amp;is=6b0a0f57&amp;hm=b89c52b721b93636325cb25cdabad427aeb953b057465338fc590e00b6a63edc&amp;" alt=""><div class="meta"><b>Backrooms: Um não lugar</b><small class="muted">AO AR · Filme</small></div></div><div class="item active"><img src="https://cdn.discordapp.com/attachments/1576013342332420336/1576013622423851088/images_64.jpg?ex=6b0b6090&amp;is=6b0a0f10&amp;hm=b361822615f14ee03a3695c41d8b3fe09dde25bd0eb98d83905901125d6125c5&amp;" alt=""><div class="meta"><b>Carros 2006 pixar</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/pt/3/3a/Interstellar_Filme.png" alt=""><div class="meta"><b>Interestelar</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/pt/9/9b/Avengers_Endgame.jpg" alt=""><div class="meta"><b>Vingadores: Ultimato</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/a/a6/Corpse_Bride_film_poster.jpg" alt=""><div class="meta"><b>A Noiva Cadáver</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/6/63/The_Croods.png" alt=""><div class="meta"><b>Os Croods</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/f/f9/The_Angry_Birds_Movie_poster.png" alt=""><div class="meta"><b>Angry Birds Movie</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/6/60/Verity_poster.jpg" alt=""><div class="meta"><b>Verity</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Dexter_Logo.svg/1920px-Dexter_Logo.svg.png" alt=""><div class="meta"><b>Dexter</b><small class="muted">AO AR · Série</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/4/45/Sonic_the_Hedgehog_film_poster.jpg" alt=""><div class="meta"><b>Sonic : O filme</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/f/f6/Cruella_2021_film_poster.jpg" alt=""><div class="meta"><b>Cruella</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/3/36/Coraline_poster.jpg" alt=""><div class="meta"><b>Coraline e a Porta secreta</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/3/3f/One_Piece_Eternal_Log_-_East_Blue.png" alt=""><div class="meta"><b>One Piece</b><small class="muted">AO AR · Série</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Spider-Man_Brand_New_Day_poster.jpg" alt=""><div class="meta"><b>Homem-aranha: Um novo dia</b><small class="muted">AO AR · Filme</small></div></div><div class="item"><img src="https://upload.wikimedia.org/wikipedia/en/6/6e/Jurassic_World_poster.jpg" alt=""><div class="meta"><b>JURASSIC WORLD</b><small class="muted">AO AR · Filme</small></div></div></div>
     </aside>
-    <main class="card2" id="editor"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0;font-size:16px">Editar · Filme</h2><span class="badge2 on">AO AR</span></div><label class="lbl">Banner (URL ou deixe a galeria)</label><input id="f_poster" value="https://upload.wikimedia.org/wikipedia/en/6/60/Verity_poster.jpg" placeholder="https://..." data-has-data="0"><label class="lbl">Ou da galeria</label><input id="f_poster_file" type="file" accept="image/*"><img class="banner-preview" id="bannerPreview" src="https://upload.wikimedia.org/wikipedia/en/6/60/Verity_poster.jpg"><label class="lbl">Nome</label><input id="f_title" value="Verity"><label class="lbl">Lançamento agendado (opcional)</label><input id="f_release" type="datetime-local" value=""><p class="muted">Vazio = libera na hora de publicar.</p><label class="lbl">Descrição</label><textarea id="f_desc"></textarea><label class="lbl">Gêneros (toque para marcar)</label><div class="genre-chip-row" id="f_genres" data-selected="Drama|Suspense|Ação"><span class="genre-chip on" data-g="Ação">Ação</span><span class="genre-chip" data-g="Aventura">Aventura</span><span class="genre-chip" data-g="Comédia">Comédia</span><span class="genre-chip on" data-g="Drama">Drama</span><span class="genre-chip" data-g="Terror">Terror</span><span class="genre-chip" data-g="Romance">Romance</span><span class="genre-chip" data-g="Ficção">Ficção</span><span class="genre-chip" data-g="Animação">Animação</span><span class="genre-chip" data-g="Documentário">Documentário</span><span class="genre-chip on" data-g="Suspense">Suspense</span><span class="genre-chip" data-g="Fantasia">Fantasia</span></div><label class="lbl">URL do vídeo (YouTube, Seekee, Vimeo, mp4, m3u8 ou página)</label><input id="f_url" placeholder="YouTube, Seekee, mp4, m3u8 ou página do filme" value="https://play.cuevana19.com/pt/detail/movie/uPt1EGz5QWisngR45IsGD-Verity"><label class="lbl">Legenda (.vtt opcional)</label><input id="f_sub" value=""><div class="btns"><button class="btn small ok" type="button" id="btnPublish">Publicar</button><button class="btn small secondary" type="button" id="btnDraft">Rascunho</button><button class="btn small danger" type="button" id="btnDelete">Excluir</button></div></main>
+    <main class="card2" id="editor"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0;font-size:16px">Editar · Filme</h2><span class="badge2 on">AO AR</span></div><label class="lbl">Banner (URL ou deixe a galeria)</label><input id="f_poster" value="https://cdn.discordapp.com/attachments/1576013342332420336/1576013622423851088/images_64.jpg?ex=6b0b6090&amp;is=6b0a0f10&amp;hm=b361822615f14ee03a3695c41d8b3fe09dde25bd0eb98d83905901125d6125c5&amp;" placeholder="https://..." data-has-data="0"><label class="lbl">Ou da galeria</label><input id="f_poster_file" type="file" accept="image/*"><img class="banner-preview" id="bannerPreview" src="https://cdn.discordapp.com/attachments/1576013342332420336/1576013622423851088/images_64.jpg?ex=6b0b6090&amp;is=6b0a0f10&amp;hm=b361822615f14ee03a3695c41d8b3fe09dde25bd0eb98d83905901125d6125c5&amp;"><label class="lbl">Nome</label><input id="f_title" value="Carros 2006 pixar"><label class="lbl">Lançamento agendado (opcional)</label><input id="f_release" type="datetime-local" value=""><p class="muted">Vazio = libera na hora de publicar.</p><label class="lbl">Descrição</label><textarea id="f_desc"></textarea><label class="lbl">Gêneros (toque para marcar)</label><div class="genre-chip-row" id="f_genres" data-selected="Comédia|Aventura|Animação|Drama"><span class="genre-chip" data-g="Ação">Ação</span><span class="genre-chip on" data-g="Aventura">Aventura</span><span class="genre-chip on" data-g="Comédia">Comédia</span><span class="genre-chip on" data-g="Drama">Drama</span><span class="genre-chip" data-g="Terror">Terror</span><span class="genre-chip" data-g="Romance">Romance</span><span class="genre-chip" data-g="Ficção">Ficção</span><span class="genre-chip on" data-g="Animação">Animação</span><span class="genre-chip" data-g="Documentário">Documentário</span><span class="genre-chip" data-g="Suspense">Suspense</span><span class="genre-chip" data-g="Fantasia">Fantasia</span></div><label class="lbl">URL do vídeo (YouTube, Seekee, Vimeo, mp4, m3u8 ou página)</label><input id="f_url" placeholder="YouTube, Seekee, mp4, m3u8 ou página do filme" value="https://play.cuevana19.com/pt/detail/movie/cSVZt4mDyFDDYHnRRsHxF-Cars"><label class="lbl">Legenda (.vtt opcional)</label><input id="f_sub" value=""><div class="btns"><button class="btn small ok" type="button" id="btnPublish">Publicar</button><button class="btn small secondary" type="button" id="btnDraft">Rascunho</button><button class="btn small danger" type="button" id="btnDelete">Excluir</button></div></main>
   </div>
 </div>
 
@@ -1485,8 +1485,8 @@ transform: translateY(-50%) scale(24);transition: transform 1.55s cubic-bezier(.
   <div class="player-box">
     <div class="player-top">
       <div>
-        <h3 id="pTitle">Verity</h3>
-        <div class="muted" id="pSub">Verity</div>
+        <h3 id="pTitle">Dexter</h3>
+        <div class="muted" id="pSub">Dexter · Temporada 1 · Ep 1</div>
       </div>
       <button class="icon-btn" type="button" id="playerClose">Fechar</button>
     </div>
@@ -1504,9 +1504,9 @@ transform: translateY(-50%) scale(24);transition: transform 1.55s cubic-bezier(.
         </select>
       </label>
       <button type="button" id="btnFs" style="">⛶ Fullscreen</button>
-      <button type="button" id="epBtn" style="display:none">Episódios</button>
+      <button type="button" id="epBtn" style="display: inline-block;">Episódios</button>
     </div>
-    <div class="ep-list" id="epList"></div>
+    <div class="ep-list" id="epList"><div class="ep active">Temporada 1 — Ep 1</div></div>
   </div>
 </div>
 
@@ -2323,23 +2323,53 @@ transform: translateY(-50%) scale(24);transition: transform 1.55s cubic-bezier(.
   }
   function resolvePoster(item) {
     if (!item) return "";
-    function isBadData(u) {
-      u = String(u || "");
-      if (u.indexOf("data:image") !== 0) return false;
-      if (u.indexOf("svg") >= 0) return false;
-      return true;
-    }
-    var p = (item.poster || "").trim();
-    if (p && isBadData(p)) p = "";
-    if (p) return p;
+    // 1) Cache local (base64 ou URL estável) tem prioridade — evita links Discord expirados
     try {
       var map = loadPosterMap();
       if (item.id && map[item.id]) {
         var m = String(map[item.id] || "").trim();
-        if (m && !isBadData(m)) return m;
+        if (m) return m;
       }
     } catch (e) {}
+    // 2) Poster do item (URL http/https)
+    var p = (item.poster || "").trim();
+    if (p) return p;
+    // 3) Placeholder SVG
     return titlePosterDataUrl(item.title || "");
+  }
+  /** Grava capa externa (Discord etc.) como JPEG no cache local após carregar com sucesso. */
+  function tryCacheExternalPoster(id, url) {
+    if (!id || !url) return;
+    url = String(url).trim();
+    if (!url || url.indexOf("data:") === 0) return;
+    if (url.indexOf("http://") !== 0 && url.indexOf("https://") !== 0) return;
+    try {
+      var map = loadPosterMap();
+      var existing = map[id] ? String(map[id]) : "";
+      if (existing.indexOf("data:image") === 0 && existing.indexOf("svg") < 0) return;
+    } catch (e) {}
+    if (!window.__cinePosterCacheTried) window.__cinePosterCacheTried = {};
+    if (window.__cinePosterCacheTried[id]) return;
+    window.__cinePosterCacheTried[id] = true;
+    var img = new Image();
+    try { img.crossOrigin = "anonymous"; } catch (e) {}
+    img.onload = function () {
+      try {
+        var maxW = 420;
+        var w = img.naturalWidth || 0, h = img.naturalHeight || 0;
+        if (w < 8 || h < 8) return;
+        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, w, h);
+        var dataUrl = canvas.toDataURL("image/jpeg", 0.62);
+        if (dataUrl && dataUrl.length > 200) rememberPoster(id, dataUrl);
+      } catch (err) { /* CORS / tainted canvas */ }
+    };
+    img.onerror = function () {};
+    try { img.src = url; } catch (e) {}
   }
   function attachPosters(list) {
     var map = loadPosterMap();
@@ -3247,9 +3277,16 @@ transform: translateY(-50%) scale(24);transition: transform 1.55s cubic-bezier(.
       });
       var poster = String(resolvePoster(item) || item.poster || "").trim();
       var initials = (item.title || "?").replace(/[^A-Za-z0-9À-ÿ ]/g, " ").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase() || "?";
+      // se for URL externa (Discord etc.), tenta cachear para não sumir depois
+      try {
+        if (item && item.id && poster && poster.indexOf("http") === 0) {
+          tryCacheExternalPoster(item.id, poster);
+        }
+      } catch (eCache) {}
       var posterHtml;
       if (poster) {
-        posterHtml = '<div class="poster" style="background-image:url(\'' + poster.replace(/'/g, "%27").replace(/"/g, "&quot;") + '\')"></div>';
+        var safePoster = poster.replace(/'/g, "%27").replace(/"/g, "&quot;");
+        posterHtml = '<div class="poster" style="background-image:url(\'' + safePoster + '\')"><img src="' + safePoster + '" alt="" loading="lazy" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" onerror="this.parentNode.classList.add(\'no-art\');this.parentNode.setAttribute(\'data-initials\',\'' + escapeHtml(initials).replace(/'/g, "") + '\');this.parentNode.style.backgroundImage=\'none\';" /></div>';
       } else {
         posterHtml = '<div class="poster no-art" data-initials="' + escapeHtml(initials) + '"></div>';
       }
@@ -4185,7 +4222,7 @@ $("btnHistory").onclick = function () {
       file.onchange = function (ev) {
         var f = ev.target.files && ev.target.files[0];
         if (!f) return;
-        // NÃO grava base64 da galeria — busca capa na Wikipedia pelo NOME do filme
+        // NÃO grava base64 da galeria — busca capa por URL (iTunes / TVMaze / Wikipedia)
         var title = "";
         try { title = (($("f_title") && $("f_title").value) || (item && item.title) || "").trim(); } catch (e) {}
         if (!title) {
@@ -4193,7 +4230,7 @@ $("btnHistory").onclick = function () {
           try { ev.target.value = ""; } catch (e2) {}
           return;
         }
-        try { toast("Buscando capa na Wikipedia…"); } catch (e) {}
+        try { toast("Buscando capa (iTunes / TV / Wiki)…"); } catch (e) {}
         // preview local temporário (só visual)
         try {
           var tmpUrl = URL.createObjectURL(f);
@@ -4207,7 +4244,7 @@ $("btnHistory").onclick = function () {
           if ($("f_poster")) $("f_poster").value = url;
           if ($("bannerPreview")) $("bannerPreview").src = url;
           try { if (item && item.id) rememberPoster(item.id, url); } catch (e) {}
-          try { toast("Capa por URL (Wikipedia)"); } catch (e) {}
+          try { toast("Capa encontrada (URL)"); } catch (e) {}
         };
         if (typeof fetchPosterByTitle === "function") {
           fetchPosterByTitle(title).then(applyUrl).catch(function () {
@@ -4279,7 +4316,8 @@ $("btnHistory").onclick = function () {
       }
       item.updatedAt = Date.now();
     }
-  // === Auto capa pelo nome (Wikipedia) ===
+  // === Auto capa pelo nome (iTunes + TVMaze + Wikipedia) ===
+  // Sempre retorna URL http(s) — nunca base64
   function wikiSummaryUrl(lang, title) {
     return "https://" + lang + ".wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title);
   }
@@ -4289,12 +4327,86 @@ $("btnHistory").onclick = function () {
     if (!img) return "";
     return String(img).split("?")[0];
   }
-  function fetchPosterByTitle(title) {
+  function itunesArtworkHiRes(url) {
+    if (!url) return "";
+    // 100x100bb → 600x600bb (ou maior)
+    return String(url)
+      .replace(/100x100bb/g, "600x600bb")
+      .replace(/60x60bb/g, "600x600bb")
+      .replace(/30x30bb/g, "600x600bb");
+  }
+  function fetchItunesPoster(title) {
     title = String(title || "").trim();
-    if (!title || title.length < 2) return Promise.resolve("");
-    var candidates = [];
-    var base = title;
-    // variações em EN e PT
+    if (!title) return Promise.resolve("");
+    var q = encodeURIComponent(title);
+    // tenta filme e depois série de TV
+    var urls = [
+      "https://itunes.apple.com/search?term=" + q + "&country=BR&media=movie&entity=movie&limit=8",
+      "https://itunes.apple.com/search?term=" + q + "&country=US&media=movie&entity=movie&limit=8",
+      "https://itunes.apple.com/search?term=" + q + "&country=BR&media=tvShow&entity=tvSeason&limit=6",
+      "https://itunes.apple.com/search?term=" + q + "&country=US&media=tvShow&entity=tvSeason&limit=6"
+    ];
+    var chain = Promise.resolve("");
+    urls.forEach(function (apiUrl) {
+      chain = chain.then(function (prev) {
+        if (prev) return prev;
+        return fetch(apiUrl, { method: "GET" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.results || !data.results.length) return "";
+            var tLow = title.toLowerCase();
+            // prefere resultado cujo nome bate melhor
+            var best = null, bestScore = -1;
+            for (var i = 0; i < data.results.length; i++) {
+              var it = data.results[i];
+              var name = String(it.trackName || it.collectionName || it.artistName || "").toLowerCase();
+              var art = it.artworkUrl100 || it.artworkUrl60 || "";
+              if (!art) continue;
+              var score = 0;
+              if (name === tLow) score = 100;
+              else if (name.indexOf(tLow) >= 0 || tLow.indexOf(name) >= 0) score = 60;
+              else score = 20;
+              // filmes/series recentes um pouco melhor
+              if (it.releaseDate) score += 2;
+              if (score > bestScore) { bestScore = score; best = art; }
+            }
+            return best ? itunesArtworkHiRes(best) : "";
+          })
+          .catch(function () { return ""; });
+      });
+    });
+    return chain;
+  }
+  function fetchTvMazePoster(title) {
+    title = String(title || "").trim();
+    if (!title) return Promise.resolve("");
+    var q = encodeURIComponent(title);
+    return fetch("https://api.tvmaze.com/search/shows?q=" + q, { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (arr) {
+        if (!arr || !arr.length) return "";
+        // melhor match
+        var tLow = title.toLowerCase();
+        var best = null, bestScore = -1;
+        for (var i = 0; i < arr.length; i++) {
+          var show = arr[i] && arr[i].show;
+          if (!show) continue;
+          var name = String(show.name || "").toLowerCase();
+          var img = (show.image && (show.image.original || show.image.medium)) || "";
+          if (!img) continue;
+          var score = 0;
+          if (name === tLow) score = 100;
+          else if (name.indexOf(tLow) >= 0 || tLow.indexOf(name) >= 0) score = 50;
+          else score = 10;
+          if (score > bestScore) { bestScore = score; best = img; }
+        }
+        return best || "";
+      })
+      .catch(function () { return ""; });
+  }
+  function fetchWikiPoster(title) {
+    title = String(title || "").trim();
+    if (!title) return Promise.resolve("");
     var variants = [
       title,
       title + " (film)",
@@ -4302,18 +4414,30 @@ $("btnHistory").onclick = function () {
       title + " film",
       title + " (TV series)",
       title + " (série de televisão)",
-      title + " (movie)"
+      title + " (movie)",
+      title + " (série)"
     ];
-    // alguns títulos BR → EN comuns
+    // títulos BR → EN comuns
     var mapHint = {
       "homem-aranha: um novo dia": "Spider-Man: Brand New Day",
       "homem aranha: um novo dia": "Spider-Man: Brand New Day",
+      "homem-aranha": "Spider-Man",
+      "homem aranha": "Spider-Man",
       "a noiva cadáver": "Corpse Bride",
       "os croods": "The Croods",
       "coraline e a porta secreta": "Coraline (film)",
       "sonic : o filme": "Sonic the Hedgehog (film)",
       "sonic o filme": "Sonic the Hedgehog (film)",
-      "jurassic world": "Jurassic World"
+      "jurassic world": "Jurassic World",
+      "coco: a vida é uma festa": "Coco (2017 film)",
+      "coco a vida é uma festa": "Coco (2017 film)",
+      "um filme minecraft": "A Minecraft Movie",
+      "filme minecraft": "A Minecraft Movie",
+      "coringa": "Joker (2019 film)",
+      "círculo de fogo": "Pacific Rim (film)",
+      "circulo de fogo": "Pacific Rim (film)",
+      "gigantes de aço": "Real Steel",
+      "avatar": "Avatar (2009 film)"
     };
     var low = title.toLowerCase().replace(/\s+/g, " ").trim();
     if (mapHint[low]) variants.unshift(mapHint[low]);
@@ -4330,7 +4454,42 @@ $("btnHistory").onclick = function () {
         });
       });
     });
+    // fallback: busca MediaWiki (mais tolerante a título aproximado)
+    chain = chain.then(function (prev) {
+      if (prev) return prev;
+      var api = "https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
+        encodeURIComponent(title + " film") +
+        "&gsrlimit=5&prop=pageimages&piprop=original|thumbnail&pithumbsize=600&format=json&origin=*";
+      return fetch(api, { method: "GET" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.query || !data.query.pages) return "";
+          var pages = data.query.pages;
+          var ids = Object.keys(pages);
+          for (var i = 0; i < ids.length; i++) {
+            var p = pages[ids[i]];
+            var img = (p.original && p.original.source) || (p.thumbnail && p.thumbnail.source) || "";
+            if (img) return String(img).split("?")[0];
+          }
+          return "";
+        })
+        .catch(function () { return ""; });
+    });
     return chain;
+  }
+  function fetchPosterByTitle(title) {
+    title = String(title || "").trim();
+    if (!title || title.length < 2) return Promise.resolve("");
+    // Ordem: iTunes (melhor capa de filme) → TVMaze (séries) → Wikipedia
+    return fetchItunesPoster(title).then(function (url) {
+      if (url) return url;
+      return fetchTvMazePoster(title);
+    }).then(function (url) {
+      if (url) return url;
+      return fetchWikiPoster(title);
+    }).then(function (url) {
+      return url || "";
+    }).catch(function () { return ""; });
   }
   function applyAutoPoster(url, silent) {
     if (!url) {
@@ -4400,7 +4559,7 @@ $("btnPublish").onclick = function () {
             finish();
           }
         }
-        // se não tem capa OU ainda está em base64, busca URL na Wikipedia pelo nome
+        // se não tem capa OU ainda está em base64, busca URL automática pelo nome
         var needsWiki = !it.poster || !String(it.poster).trim() || String(it.poster).indexOf("data:") === 0;
         if (needsWiki) {
           toast("Buscando capa automática…");
