@@ -4202,8 +4202,11 @@ $("btnHistory").onclick = function () {
       '<h2 style="margin:0;font-size:16px">Editar · ' + (item.type === "movie" ? "Filme" : "Série") + '</h2>' +
       '<span class="badge2 ' + (item.published ? "on" : "") + '">' + badgeText(item) + '</span></div>' +
       '<label class="lbl">Banner (URL ou deixe a galeria)</label><input id="f_poster" value="' + escapeHtml((item.poster && item.poster.indexOf('data:') === 0) ? '' : (item.poster || '')) + '" placeholder="' + (item.poster && item.poster.indexOf('data:') === 0 ? 'Capa da galeria já definida' : 'https://...') + '" data-has-data="' + (item.poster && item.poster.indexOf('data:') === 0 ? '1' : '0') + '" />' +
-      '<label class="lbl">Ou da galeria</label><input id="f_poster_file" type="file" accept="image/*" />' +
+      '<label class="lbl">Ou da galeria (referência → busca a mesma capa na Wikipedia)</label><input id="f_poster_file" type="file" accept="image/*" />' +
       '<img class="banner-preview" id="bannerPreview" ' + (item.poster ? 'src="' + escapeHtml(item.poster) + '"' : "") + ' />' +
+      '<div class="btns" style="margin:8px 0 4px">' +
+      '<button class="btn small secondary" type="button" id="btnAutoPoster">Buscar capa (Wikipedia)</button>' +
+      '<button class="btn small secondary" type="button" id="btnPosterNext">Procurar de novo</button></div>' +
       '<label class="lbl">Nome</label><input id="f_title" value="' + escapeHtml(item.title || "") + '" />' +
       '<label class="lbl">Lançamento agendado (opcional)</label><input id="f_release" type="datetime-local" value="' + toLocalInput(item.releaseAt) + '" />' +
       '<p class="muted">Vazio = libera na hora de publicar.</p>' +
@@ -4222,7 +4225,8 @@ $("btnHistory").onclick = function () {
       file.onchange = function (ev) {
         var f = ev.target.files && ev.target.files[0];
         if (!f) return;
-        // NÃO grava base64 da galeria — busca capa por URL (iTunes / TVMaze / Wikipedia)
+        // Usa a imagem da galeria só como PREVIEW/referência visual.
+        // A capa final sempre vem de URL da Wikipedia (nunca base64).
         var title = "";
         try { title = (($("f_title") && $("f_title").value) || (item && item.title) || "").trim(); } catch (e) {}
         if (!title) {
@@ -4230,32 +4234,37 @@ $("btnHistory").onclick = function () {
           try { ev.target.value = ""; } catch (e2) {}
           return;
         }
-        try { toast("Buscando capa (iTunes / TV / Wiki)…"); } catch (e) {}
-        // preview local temporário (só visual)
         try {
-          var tmpUrl = URL.createObjectURL(f);
-          if ($("bannerPreview")) $("bannerPreview").src = tmpUrl;
+          if (__galleryRefObjectUrl) { try { URL.revokeObjectURL(__galleryRefObjectUrl); } catch (e) {} }
+          __galleryRefObjectUrl = URL.createObjectURL(f);
+          if ($("bannerPreview")) {
+            $("bannerPreview").src = __galleryRefObjectUrl;
+            $("bannerPreview").style.display = "block";
+          }
         } catch (e) {}
+        try { toast("Buscando na Wikipedia a capa igual/parecida…"); } catch (e) {}
+        // limpa candidatos antigos e busca lista nova
+        try { delete __posterCandidates[posterTitleKey(title)]; } catch (e) {}
         var applyUrl = function (url) {
           if (!url) {
-            try { toast("Não achei capa · digite a URL no campo ou tente outro nome"); } catch (e) {}
+            try { toast("Não achei capa na Wikipedia · use Procurar de novo ou cole a URL"); } catch (e) {}
             return;
           }
           if ($("f_poster")) $("f_poster").value = url;
           if ($("bannerPreview")) $("bannerPreview").src = url;
           try { if (item && item.id) rememberPoster(item.id, url); } catch (e) {}
-          try { toast("Capa encontrada (URL)"); } catch (e) {}
+          try { toast("Capa da Wikipedia aplicada · se estiver errada, toque em Procurar de novo"); } catch (e) {}
         };
         if (typeof fetchPosterByTitle === "function") {
-          fetchPosterByTitle(title).then(applyUrl).catch(function () {
-            applyUrl("");
-          });
+          fetchPosterByTitle(title).then(applyUrl).catch(function () { applyUrl(""); });
         } else {
           try { toast("Busca de capa indisponível"); } catch (e) {}
         }
         try { ev.target.value = ""; } catch (e) {}
       };
     }
+    // liga botões de busca / próxima capa neste editor
+    try { bindAutoPosterButtons(); } catch (e) {}
     $("f_poster").oninput = function () { $("bannerPreview").src = $("f_poster").value || ""; };
     // gêneros no editor
     (function () {
@@ -4316,108 +4325,101 @@ $("btnHistory").onclick = function () {
       }
       item.updatedAt = Date.now();
     }
-  // === Auto capa pelo nome (iTunes + TVMaze + Wikipedia) ===
-  // Sempre retorna URL http(s) — nunca base64
+  // === Auto capa pela Wikipedia (múltiplas candidatas + "Procurar de novo") ===
+  // Sempre retorna URL http(s) da Wikimedia — nunca base64
+  var POSTER_REJECT_KEY = "cinetung_poster_rejects_v1";
+  var __posterCandidates = {}; // titleKey -> { list: [urls], idx: number }
+  var __galleryRefObjectUrl = null;
+
+  function posterTitleKey(title) {
+    return String(title || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function loadPosterRejects() {
+    try {
+      var m = JSON.parse(localStorage.getItem(POSTER_REJECT_KEY) || "{}");
+      return m && typeof m === "object" ? m : {};
+    } catch (e) { return {}; }
+  }
+  function savePosterRejects(map) {
+    try { localStorage.setItem(POSTER_REJECT_KEY, JSON.stringify(map || {})); } catch (e) {}
+  }
+  function rejectPosterUrl(title, url) {
+    if (!title || !url) return;
+    var key = posterTitleKey(title);
+    var map = loadPosterRejects();
+    if (!map[key]) map[key] = [];
+    if (map[key].indexOf(url) < 0) {
+      map[key].push(url);
+      // mantém no máximo 20 rejeitadas por título
+      if (map[key].length > 20) map[key] = map[key].slice(-20);
+      savePosterRejects(map);
+    }
+  }
+  function isRejectedPoster(title, url) {
+    try {
+      var map = loadPosterRejects();
+      var arr = map[posterTitleKey(title)] || [];
+      return arr.indexOf(url) >= 0;
+    } catch (e) { return false; }
+  }
   function wikiSummaryUrl(lang, title) {
     return "https://" + lang + ".wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title);
+  }
+  function cleanWikiImg(u) {
+    if (!u) return "";
+    u = String(u).split("?")[0];
+    // ignora ícones minúsculos / svg genéricos
+    if (/\.svg$/i.test(u) && /wiki|commons|logo|icon/i.test(u)) return "";
+    return u;
   }
   function pickWikiImage(data) {
     if (!data || data.type === "disambiguation") return "";
     var img = (data.originalimage && data.originalimage.source) || (data.thumbnail && data.thumbnail.source) || "";
-    if (!img) return "";
-    return String(img).split("?")[0];
+    return cleanWikiImg(img);
   }
-  function itunesArtworkHiRes(url) {
-    if (!url) return "";
-    // 100x100bb → 600x600bb (ou maior)
-    return String(url)
-      .replace(/100x100bb/g, "600x600bb")
-      .replace(/60x60bb/g, "600x600bb")
-      .replace(/30x30bb/g, "600x600bb");
+  function scorePosterCandidate(url, title) {
+    if (!url) return -1;
+    var u = url.toLowerCase();
+    var t = String(title || "").toLowerCase();
+    var score = 10;
+    // favorece arquivos que parecem poster oficial
+    if (/poster/i.test(u)) score += 40;
+    if (/film_poster|movie_poster|theatrical/i.test(u)) score += 25;
+    if (/cover|capa|affiche/i.test(u)) score += 12;
+    if (/\.(jpe?g|png|webp)$/i.test(u)) score += 5;
+    if (/\.svg$/i.test(u)) score -= 30;
+    // palavras do título no nome do arquivo
+    var parts = t.replace(/[^a-z0-9à-ÿ\s]/gi, " ").split(/\s+/).filter(function (w) { return w.length > 2; });
+    for (var i = 0; i < parts.length; i++) {
+      if (u.indexOf(parts[i].toLowerCase()) >= 0) score += 8;
+    }
+    // preferir uploads maiores (caminho com números altos às vezes indica resolução)
+    if (/\/\d{3,4}px-/.test(u)) score += 3;
+    return score;
   }
-  function fetchItunesPoster(title) {
-    title = String(title || "").trim();
-    if (!title) return Promise.resolve("");
-    var q = encodeURIComponent(title);
-    // tenta filme e depois série de TV
-    var urls = [
-      "https://itunes.apple.com/search?term=" + q + "&country=BR&media=movie&entity=movie&limit=8",
-      "https://itunes.apple.com/search?term=" + q + "&country=US&media=movie&entity=movie&limit=8",
-      "https://itunes.apple.com/search?term=" + q + "&country=BR&media=tvShow&entity=tvSeason&limit=6",
-      "https://itunes.apple.com/search?term=" + q + "&country=US&media=tvShow&entity=tvSeason&limit=6"
-    ];
-    var chain = Promise.resolve("");
-    urls.forEach(function (apiUrl) {
-      chain = chain.then(function (prev) {
-        if (prev) return prev;
-        return fetch(apiUrl, { method: "GET" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) {
-            if (!data || !data.results || !data.results.length) return "";
-            var tLow = title.toLowerCase();
-            // prefere resultado cujo nome bate melhor
-            var best = null, bestScore = -1;
-            for (var i = 0; i < data.results.length; i++) {
-              var it = data.results[i];
-              var name = String(it.trackName || it.collectionName || it.artistName || "").toLowerCase();
-              var art = it.artworkUrl100 || it.artworkUrl60 || "";
-              if (!art) continue;
-              var score = 0;
-              if (name === tLow) score = 100;
-              else if (name.indexOf(tLow) >= 0 || tLow.indexOf(name) >= 0) score = 60;
-              else score = 20;
-              // filmes/series recentes um pouco melhor
-              if (it.releaseDate) score += 2;
-              if (score > bestScore) { bestScore = score; best = art; }
-            }
-            return best ? itunesArtworkHiRes(best) : "";
-          })
-          .catch(function () { return ""; });
-      });
-    });
-    return chain;
+  function uniqueUrls(arr) {
+    var seen = {}, out = [];
+    for (var i = 0; i < (arr || []).length; i++) {
+      var u = arr[i];
+      if (!u || seen[u]) continue;
+      seen[u] = true;
+      out.push(u);
+    }
+    return out;
   }
-  function fetchTvMazePoster(title) {
-    title = String(title || "").trim();
-    if (!title) return Promise.resolve("");
-    var q = encodeURIComponent(title);
-    return fetch("https://api.tvmaze.com/search/shows?q=" + q, { method: "GET" })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (arr) {
-        if (!arr || !arr.length) return "";
-        // melhor match
-        var tLow = title.toLowerCase();
-        var best = null, bestScore = -1;
-        for (var i = 0; i < arr.length; i++) {
-          var show = arr[i] && arr[i].show;
-          if (!show) continue;
-          var name = String(show.name || "").toLowerCase();
-          var img = (show.image && (show.image.original || show.image.medium)) || "";
-          if (!img) continue;
-          var score = 0;
-          if (name === tLow) score = 100;
-          else if (name.indexOf(tLow) >= 0 || tLow.indexOf(name) >= 0) score = 50;
-          else score = 10;
-          if (score > bestScore) { bestScore = score; best = img; }
-        }
-        return best || "";
-      })
-      .catch(function () { return ""; });
-  }
-  function fetchWikiPoster(title) {
-    title = String(title || "").trim();
-    if (!title) return Promise.resolve("");
+  function fetchWikiSummaryCandidates(title) {
     var variants = [
       title,
       title + " (film)",
       title + " (filme)",
-      title + " film",
+      title + " (movie)",
+      title + " (2017 film)",
+      title + " (2019 film)",
+      title + " (2006 film)",
       title + " (TV series)",
       title + " (série de televisão)",
-      title + " (movie)",
       title + " (série)"
     ];
-    // títulos BR → EN comuns
     var mapHint = {
       "homem-aranha: um novo dia": "Spider-Man: Brand New Day",
       "homem aranha: um novo dia": "Spider-Man: Brand New Day",
@@ -4437,63 +4439,139 @@ $("btnHistory").onclick = function () {
       "círculo de fogo": "Pacific Rim (film)",
       "circulo de fogo": "Pacific Rim (film)",
       "gigantes de aço": "Real Steel",
-      "avatar": "Avatar (2009 film)"
+      "avatar": "Avatar (2009 film)",
+      "carros 2006 pixar": "Cars (film)",
+      "carros": "Cars (film)",
+      "carros 2": "Cars 2",
+      "carros 3": "Cars 3"
     };
-    var low = title.toLowerCase().replace(/\s+/g, " ").trim();
+    var low = posterTitleKey(title);
     if (mapHint[low]) variants.unshift(mapHint[low]);
     var langs = ["en", "pt"];
-    var chain = Promise.resolve("");
+    var tasks = [];
     variants.forEach(function (v) {
       langs.forEach(function (lang) {
-        chain = chain.then(function (prev) {
-          if (prev) return prev;
-          return fetch(wikiSummaryUrl(lang, v), { method: "GET" })
+        tasks.push(
+          fetch(wikiSummaryUrl(lang, v), { method: "GET" })
             .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (data) { return pickWikiImage(data) || ""; })
-            .catch(function () { return ""; });
-        });
+            .then(function (data) {
+              var img = pickWikiImage(data);
+              return img ? [img] : [];
+            })
+            .catch(function () { return []; })
+        );
       });
     });
-    // fallback: busca MediaWiki (mais tolerante a título aproximado)
-    chain = chain.then(function (prev) {
-      if (prev) return prev;
+    return Promise.all(tasks).then(function (arrays) {
+      var all = [];
+      arrays.forEach(function (a) { all = all.concat(a || []); });
+      return all;
+    });
+  }
+  function fetchWikiSearchCandidates(title) {
+    var queries = [
+      title + " film poster",
+      title + " movie poster",
+      title + " (film)",
+      title + " filme",
+      title
+    ];
+    var tasks = queries.map(function (q) {
       var api = "https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
-        encodeURIComponent(title + " film") +
-        "&gsrlimit=5&prop=pageimages&piprop=original|thumbnail&pithumbsize=600&format=json&origin=*";
+        encodeURIComponent(q) +
+        "&gsrlimit=8&prop=pageimages|pageterms&piprop=original|thumbnail&pithumbsize=800&format=json&origin=*";
       return fetch(api, { method: "GET" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
-          if (!data || !data.query || !data.query.pages) return "";
+          var out = [];
+          if (!data || !data.query || !data.query.pages) return out;
           var pages = data.query.pages;
-          var ids = Object.keys(pages);
-          for (var i = 0; i < ids.length; i++) {
-            var p = pages[ids[i]];
+          Object.keys(pages).forEach(function (id) {
+            var p = pages[id];
             var img = (p.original && p.original.source) || (p.thumbnail && p.thumbnail.source) || "";
-            if (img) return String(img).split("?")[0];
-          }
-          return "";
+            img = cleanWikiImg(img);
+            if (img) out.push(img);
+          });
+          return out;
         })
-        .catch(function () { return ""; });
+        .catch(function () { return []; });
     });
-    return chain;
+    // Commons search (muitas capas oficiais ficam no Commons)
+    var commonsQs = [
+      title + " film poster",
+      title + " movie poster",
+      title + " poster"
+    ];
+    commonsQs.forEach(function (q) {
+      var api = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
+        encodeURIComponent(q) +
+        "&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*";
+      tasks.push(
+        fetch(api, { method: "GET" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var out = [];
+            if (!data || !data.query || !data.query.pages) return out;
+            var pages = data.query.pages;
+            Object.keys(pages).forEach(function (id) {
+              var p = pages[id];
+              var info = (p.imageinfo && p.imageinfo[0]) || {};
+              var img = info.thumburl || info.url || "";
+              img = cleanWikiImg(img);
+              // só imagens de arquivo, não páginas
+              if (img && /upload\.wikimedia\.org/i.test(img)) out.push(img);
+            });
+            return out;
+          })
+          .catch(function () { return []; })
+      );
+    });
+    return Promise.all(tasks).then(function (arrays) {
+      var all = [];
+      arrays.forEach(function (a) { all = all.concat(a || []); });
+      return all;
+    });
+  }
+  /** Busca várias candidatas na Wikipedia/Commons, ordena e filtra rejeitadas */
+  function fetchPosterCandidates(title) {
+    title = String(title || "").trim();
+    if (!title || title.length < 2) return Promise.resolve([]);
+    return Promise.all([
+      fetchWikiSummaryCandidates(title),
+      fetchWikiSearchCandidates(title)
+    ]).then(function (parts) {
+      var all = uniqueUrls([].concat(parts[0] || [], parts[1] || []));
+      // remove rejeitadas
+      all = all.filter(function (u) { return !isRejectedPoster(title, u); });
+      // ordena por "parece poster"
+      all.sort(function (a, b) {
+        return scorePosterCandidate(b, title) - scorePosterCandidate(a, title);
+      });
+      return all;
+    }).catch(function () { return []; });
+  }
+  function ensurePosterCandidates(title, forceRefresh) {
+    var key = posterTitleKey(title);
+    if (!forceRefresh && __posterCandidates[key] && __posterCandidates[key].list && __posterCandidates[key].list.length) {
+      return Promise.resolve(__posterCandidates[key]);
+    }
+    return fetchPosterCandidates(title).then(function (list) {
+      __posterCandidates[key] = { list: list || [], idx: 0 };
+      return __posterCandidates[key];
+    });
   }
   function fetchPosterByTitle(title) {
     title = String(title || "").trim();
     if (!title || title.length < 2) return Promise.resolve("");
-    // Ordem: iTunes (melhor capa de filme) → TVMaze (séries) → Wikipedia
-    return fetchItunesPoster(title).then(function (url) {
-      if (url) return url;
-      return fetchTvMazePoster(title);
-    }).then(function (url) {
-      if (url) return url;
-      return fetchWikiPoster(title);
-    }).then(function (url) {
+    return ensurePosterCandidates(title, false).then(function (state) {
+      if (!state.list || !state.list.length) return "";
+      var url = state.list[state.idx] || state.list[0] || "";
       return url || "";
-    }).catch(function () { return ""; });
+    });
   }
   function applyAutoPoster(url, silent) {
     if (!url) {
-      if (!silent) toast("Não achei capa para este nome");
+      if (!silent) toast("Não achei capa na Wikipedia para este nome");
       return;
     }
     if ($("f_poster")) $("f_poster").value = url;
@@ -4501,18 +4579,80 @@ $("btnHistory").onclick = function () {
       $("bannerPreview").src = url;
       $("bannerPreview").style.display = "block";
     }
-    if (!silent) toast("Capa encontrada");
+    if (!silent) toast("Capa da Wikipedia aplicada");
   }
-  if ($("btnAutoPoster")) {
-    $("btnAutoPoster").onclick = function () {
-      var title = ($("f_title") && $("f_title").value) || "";
-      if (!title.trim()) { toast("Digite o nome do filme antes"); return; }
-      toast("Buscando capa…");
-      fetchPosterByTitle(title).then(function (url) {
-        applyAutoPoster(url, false);
-      });
-    };
+  /** Avança para a próxima candidata (botão Procurar de novo) */
+  function searchNextPoster(title, silent) {
+    title = String(title || "").trim();
+    if (!title) {
+      toast("Digite o nome do filme antes");
+      return Promise.resolve("");
+    }
+    var key = posterTitleKey(title);
+    var currentUrl = ($("f_poster") && $("f_poster").value) || "";
+    if (currentUrl && currentUrl.indexOf("http") === 0) {
+      rejectPosterUrl(title, currentUrl);
+    }
+    return ensurePosterCandidates(title, false).then(function (state) {
+      // remove a atual da lista se ainda estiver
+      if (currentUrl) {
+        state.list = (state.list || []).filter(function (u) { return u !== currentUrl; });
+      }
+      if (!state.list.length) {
+        // tenta buscar de novo do zero (pode achar outras)
+        return ensurePosterCandidates(title, true).then(function (state2) {
+          if (!state2.list.length) {
+            if (!silent) toast("Sem outras capas na Wikipedia · tente outro nome");
+            return "";
+          }
+          state2.idx = 0;
+          var url = state2.list[0];
+          applyAutoPoster(url, silent);
+          if (!silent) toast("Outra capa (" + 1 + "/" + state2.list.length + ")");
+          return url;
+        });
+      }
+      state.idx = Math.min(state.idx + 1, state.list.length - 1);
+      // se já estávamos no fim, volta ao início das restantes
+      if (state.idx >= state.list.length) state.idx = 0;
+      var url = state.list[state.idx];
+      // se a rejeitada ainda for a mesma posição, pega a primeira
+      if (!url) url = state.list[0];
+      // após rejeitar, preferimos a próxima do topo
+      url = state.list[0];
+      state.idx = 0;
+      __posterCandidates[key] = state;
+      applyAutoPoster(url, true);
+      if (!silent) toast("Outra capa da Wikipedia (" + state.list.length + " restante" + (state.list.length > 1 ? "s" : "") + ")");
+      return url;
+    });
   }
+  function bindAutoPosterButtons() {
+    var btn = $("btnAutoPoster");
+    if (btn) {
+      btn.onclick = function () {
+        var title = ($("f_title") && $("f_title").value) || "";
+        if (!title.trim()) { toast("Digite o nome do filme antes"); return; }
+        toast("Buscando capas na Wikipedia…");
+        // força nova busca
+        var key = posterTitleKey(title);
+        delete __posterCandidates[key];
+        fetchPosterByTitle(title).then(function (url) {
+          applyAutoPoster(url, false);
+        });
+      };
+    }
+    var btnNext = $("btnPosterNext");
+    if (btnNext) {
+      btnNext.onclick = function () {
+        var title = ($("f_title") && $("f_title").value) || "";
+        if (!title.trim()) { toast("Digite o nome do filme antes"); return; }
+        toast("Procurando outra capa…");
+        searchNextPoster(title, false);
+      };
+    }
+  }
+  bindAutoPosterButtons();
   // ao sair do campo nome, se não houver capa, tenta sozinho
   if ($("f_title")) {
     $("f_title").addEventListener("change", function () {
@@ -4528,6 +4668,7 @@ $("btnHistory").onclick = function () {
       });
     });
   }
+
 $("btnPublish").onclick = function () {
       try {
         var list = loadRaw();
